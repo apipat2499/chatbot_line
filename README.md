@@ -5,20 +5,33 @@ Chatbot สำหรับ LINE Messaging API ที่ใช้งานง่�
 ## ✨ ฟีเจอร์
 
 - ✅ ตอบกลับข้อความอัตโนมัติ
+- ✅ **Quick Reply Buttons** - ปุ่มด่วนสำหรับเลือกคำสั่ง
+- ✅ **Flex Messages** - ข้อความสวยงามพร้อมการ์ดสีสัน
+- ✅ **Template Messages** - Buttons และ Carousel templates
+- ✅ **รองรับ Sticker** - ส่งสติกเกอร์มาได้
+- ✅ **รองรับรูปภาพ** - ส่งรูปภาพมาได้
+- ✅ **รองรับ Location** - แชร์ตำแหน่งได้
 - ✅ แสดงวันที่และเวลาปัจจุบัน
-- ✅ มุกตลกสนุกๆ
+- ✅ มุกตลกสนุกๆ (เพิ่มมากขึ้น!)
 - ✅ รองรับภาษาไทยเต็มรูปแบบ
+- ✅ Logging ระบบ
 - ✅ ใช้งานฟรี 100%
 
 ## 🎯 คำสั่งที่ใช้งานได้
 
 | คำสั่ง | คำอธิบาย |
 |--------|----------|
-| `สวัสดี`, `hello`, `hi` | ทักทาย bot |
+| `สวัสดี`, `hello`, `hi` | ทักทาย bot พร้อม Quick Reply |
 | `help`, `ช่วยเหลือ` | ดูคำสั่งทั้งหมด |
-| `วันนี้`, `today` | ดูวันที่ปัจจุบัน |
-| `เวลา`, `time` | ดูเวลาปัจจุบัน |
-| `joke`, `มุก` | ฟังมุกตลก |
+| `เมนู`, `menu` | แสดงเมนูแบบปุ่ม (Buttons Template) |
+| `แกลเลอรี่`, `gallery` | แสดงแกลเลอรี่ฟีเจอร์ (Carousel Template) |
+| `วันนี้`, `today` | ดูวันที่ปัจจุบัน (Flex Message) |
+| `เวลา`, `time` | ดูเวลาปัจจุบัน (Flex Message) |
+| `joke`, `มุก` | ฟังมุกตลก (8 มุกตลก!) |
+| `เกี่ยวกับ`, `about` | ข้อมูลเกี่ยวกับบอท |
+| ส่งสติกเกอร์ | บอทจะตอบกลับ |
+| ส่งรูปภาพ | บอทจะตอบกลับ |
+| ส่ง Location | บอทจะแสดงตำแหน่ง |
 
 ## 🚀 วิธีติดตั้งและใช้งาน
 
@@ -137,20 +150,24 @@ else if (userMessage.includes('อากาศ') || userMessage.includes('weathe
 
 ## 📝 ตัวอย่างการตอบกลับ
 
-### Text Message
+### Text Message with Quick Reply
 ```javascript
 {
   type: 'text',
-  text: 'สวัสดีครับ!'
-}
-```
-
-### Image Message
-```javascript
-{
-  type: 'image',
-  originalContentUrl: 'https://example.com/image.jpg',
-  previewImageUrl: 'https://example.com/preview.jpg'
+  text: 'สวัสดีครับ! ยินดีต้อนรับสู่ LINE Chatbot 🤖',
+  quickReply: {
+    items: [
+      {
+        type: 'action',
+        action: {
+          type: 'message',
+          label: '📅 วันนี้',
+          text: 'วันนี้'
+        }
+      },
+      // ... ปุ่มอื่นๆ
+    ]
+  }
 }
 ```
 
@@ -158,36 +175,138 @@ else if (userMessage.includes('อากาศ') || userMessage.includes('weathe
 ```javascript
 {
   type: 'flex',
-  altText: 'Flex Message',
+  altText: '📅 วันที่ปัจจุบัน',
   contents: {
     type: 'bubble',
+    header: {
+      type: 'box',
+      layout: 'vertical',
+      contents: [
+        {
+          type: 'text',
+          text: '📅 วันที่ปัจจุบัน',
+          color: '#ffffff',
+          weight: 'bold',
+          size: 'xl',
+          align: 'center'
+        }
+      ],
+      backgroundColor: '#1DB446',
+      paddingAll: '20px'
+    },
     body: {
       type: 'box',
       layout: 'vertical',
       contents: [
         {
           type: 'text',
-          text: 'Hello!',
-          size: 'xl',
-          weight: 'bold'
+          text: 'วันศุกร์ที่ 15 พฤศจิกายน พ.ศ. 2568',
+          size: 'lg',
+          wrap: true,
+          align: 'center'
         }
-      ]
+      ],
+      paddingAll: '20px'
     }
+  }
+}
+```
+
+### Buttons Template
+```javascript
+{
+  type: 'template',
+  altText: 'เมนูหลัก',
+  template: {
+    type: 'buttons',
+    thumbnailImageUrl: 'https://via.placeholder.com/1024x1024.png?text=LINE+Bot',
+    title: 'LINE Chatbot Menu',
+    text: 'เลือกเมนูที่ต้องการ',
+    actions: [
+      {
+        type: 'message',
+        label: '📅 วันที่ปัจจุบัน',
+        text: 'วันนี้'
+      },
+      // ... ปุ่มอื่นๆ
+    ]
+  }
+}
+```
+
+### Carousel Template
+```javascript
+{
+  type: 'template',
+  altText: 'ฟีเจอร์ที่น่าสนใจ',
+  template: {
+    type: 'carousel',
+    columns: [
+      {
+        thumbnailImageUrl: 'https://via.placeholder.com/1024x1024.png',
+        title: 'วันที่และเวลา',
+        text: 'ดูวันที่และเวลาปัจจุบัน',
+        actions: [
+          {
+            type: 'message',
+            label: 'ดูวันนี้',
+            text: 'วันนี้'
+          },
+          // ... actions อื่นๆ
+        ]
+      },
+      // ... columns อื่นๆ
+    ]
   }
 }
 ```
 
 ## 🎨 LINE Message Types ที่รองรับ
 
-- ✅ Text
-- ✅ Image
-- ✅ Video
-- ✅ Audio
-- ✅ Location
-- ✅ Sticker
-- ✅ Flex Message (UI ที่ปรับแต่งได้)
-- ✅ Template Message (Buttons, Confirm, Carousel)
-- ✅ Quick Reply
+- ✅ **Text** - ข้อความธรรมดา
+- ✅ **Image** - รองรับการรับและส่งรูปภาพ
+- ✅ **Video** - รองรับวิดีโอ
+- ✅ **Audio** - รองรับเสียง
+- ✅ **Location** - รองรับข้อมูลตำแหน่ง
+- ✅ **Sticker** - รองรับสติกเกอร์
+- ✅ **Flex Message** - UI ที่ปรับแต่งได้สวยงาม (ใช้แล้ว!)
+- ✅ **Template Message** - Buttons และ Carousel (ใช้แล้ว!)
+- ✅ **Quick Reply** - ปุ่มด่วน (ใช้แล้ว!)
+
+## 🆕 อัพเดทล่าสุด
+
+### Version 2.0 - Enhanced Interactive Features
+
+**ฟีเจอร์ใหม่:**
+
+1. **Quick Reply Buttons** 🎯
+   - ปุ่มด่วนสำหรับเลือกคำสั่งได้ง่ายๆ
+   - แสดงที่ด้านล่างข้อความทุกครั้ง
+   - 5 ปุ่มหลัก: วันนี้, เวลา, มุกตลก, เมนู, ช่วยเหลือ
+
+2. **Flex Messages** 🎨
+   - ข้อความสวยงามพร้อมการ์ดสีสัน
+   - แสดงวันที่และเวลาแบบสวยงาม
+   - สีที่แตกต่างกันสำหรับแต่ละประเภท
+
+3. **Template Messages** 📱
+   - **Buttons Template**: เมนูแบบปุ่มกดง่าย
+   - **Carousel Template**: แกลเลอรี่หมุนดูฟีเจอร์
+
+4. **รองรับ Media Types** 🖼️
+   - รับและตอบกลับ Sticker
+   - รับและตอบกลับ Image
+   - รับและแสดงข้อมูล Location
+
+5. **ปรับปรุง UX** ✨
+   - Logging ระบบดีขึ้น
+   - Error handling ที่ดีกว่า
+   - เพิ่มมุกตลกเป็น 8 มุก!
+
+**คำสั่งใหม่:**
+- `เมนู` - แสดง Buttons Template
+- `แกลเลอรี่` - แสดง Carousel Template
+- `เกี่ยวกับ` - ข้อมูลเกี่ยวกับบอท
 
 ## 🔧 Troubleshooting
 
